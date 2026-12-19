@@ -1,13 +1,12 @@
 import express from 'express';
+import { services, groomers } from './data.js';
+import petsRouter from './pets.js';
 
 const app = express();
 app.use(express.json());
 
-const services = [
-  { id: 's1', name: 'Kąpiel', price: 80, durationMin: 60, species: ['pies', 'kot'] },
-  { id: 's2', name: 'Strzyżenie', price: 120, durationMin: 90, species: ['pies'] },
-];
-
 app.get('/api/services', (req, res) => res.json(services));
+app.get('/api/groomers', (req, res) => res.json(groomers));
+app.use('/api/pets', petsRouter);
 
 app.listen(3001, () => console.log('API: http://localhost:3001'));
