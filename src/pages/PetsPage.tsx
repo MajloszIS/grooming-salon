@@ -1,3 +1,29 @@
+import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
+import type { Pet } from '../types';
+
 export default function PetsPage() {
-  return <h1>Zwierzęta</h1>;
+  const [pets, setPets] = useState<Pet[]>([]);
+
+  useEffect(() => {
+    fetch('/api/pets')
+      .then((res) => res.json())
+      .then((data) => setPets(data));
+  }, []);
+
+  return (
+    <div>
+      <h1>Zwierzęta</h1>
+      <ul>
+        {pets.map((pet) => (
+          <li key={pet.id}>
+            <b>{pet.name}</b> ({pet.species}, {pet.breed}, {pet.weightKg} kg)
+            {' — właściciel: '}
+            {pet.owner.name}{' '}
+            <Link to={`/pets/${pet.id}`}>Szczegóły</Link>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
 }
