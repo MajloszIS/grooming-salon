@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
+import { getPetById } from '../services/petsService';
 import type { Pet } from '../types';
 
 export default function PetDetailsPage() {
@@ -7,12 +8,8 @@ export default function PetDetailsPage() {
   const [pet, setPet] = useState<Pet | null>(null);
 
   useEffect(() => {
-    fetch('/api/pets')
-      .then((res) => res.json())
-      .then((data: Pet[]) => {
-        const found = data.find((p) => p.id === id) ?? null;
-        setPet(found);
-      });
+    if (!id) return;
+    getPetById(id).then((found) => setPet(found));
   }, [id]);
 
 

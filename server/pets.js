@@ -4,10 +4,10 @@ import { pets } from './data.js';
 
 const router = Router();
 
-// Do wyciągnięcia
+// Do wyciągnięcia listy zwierząt
 router.get('/', (req, res) => res.json(pets));
 
-//Do dodania
+//Do dodania 
 router.post('/', (req, res) => {
   const pet = { ...req.body, id: randomUUID() };
   pets.push(pet);

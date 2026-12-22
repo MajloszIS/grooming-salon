@@ -1,14 +1,13 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { getPets } from '../services/petsService';
 import type { Pet } from '../types';
 
 export default function PetsPage() {
   const [pets, setPets] = useState<Pet[]>([]);
 
   useEffect(() => {
-    fetch('/api/pets')
-      .then((res) => res.json())
-      .then((data) => setPets(data));
+    getPets().then((data) => setPets(data));
   }, []);
 
   return (
