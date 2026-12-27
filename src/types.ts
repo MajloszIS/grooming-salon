@@ -13,3 +13,10 @@ export interface Pet {
   weightKg: number;
   owner: Owner;
 }
+
+export interface Appointment {
+  id: string;
+  petName: string;
+  service: string;
+  date: string;
+}

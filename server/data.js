@@ -15,3 +15,5 @@ export const pets = [
     owner: { name: 'Jan Testowy', phone: '500600700', email: 'jan@example.com' },
   },
 ];
+
+export const appointments = [];
