@@ -17,8 +17,8 @@ router.post('/', (req, res) => {
 // Do edycji
 router.put('/:id', (req, res) => {
   const index = pets.findIndex((p) => p.id === req.params.id);
-  if(index === -1) return res.status(404).json({ error: 'Nie znaleziono zwierzęcia' });
-  pets[index] = { ...pets[index], ...req.body };
+  if (index === -1) return res.status(404).json({ error: 'Nie znaleziono zwierzęcia' });
+  pets[index] = { ...pets[index], ...req.body, id: req.params.id };
   res.json(pets[index]);
 });
 
